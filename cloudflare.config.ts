@@ -30,7 +30,7 @@ export default defineConfig(({ mode }) => {
 				),
 			},
 
-			domains: [isStaging ? "seconds-boy-staging" : "seconds-boy"],
+			domains: [isStaging ? "seconds-boy-staging.danonienko.dev" : "seconds-boy.danonienko.dev"],
 			workersDev: false,
 			previewUrls: false,
 		},
