@@ -12,7 +12,8 @@
 		"check": "cf workers types && vp check --continue-on-error",
 		"format": "vp fmt",
 		"test": "vp test",
-		"typecheck": "cf workers types && vp check --no-fmt --no-lint"
+		"typecheck": "cf workers types && vp check --no-fmt --no-lint",
+		"register-commands:dev": "node --env-file=.env.local scripts/registerCommands.ts --mode=development --guild=514399873710161921"
 	},
 	"dependencies": {
 		"discord-hono": "^0.23.1"
