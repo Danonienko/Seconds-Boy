@@ -1,5 +1,7 @@
 import ping from "#app/features/ping.ts";
 
-const features = [ping] as const;
+import recommendation from "./recommendation/index.ts";
+
+const features = [ping, ...recommendation] as const;
 
 export default features;
