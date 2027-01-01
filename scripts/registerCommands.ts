@@ -63,7 +63,7 @@ export default async function registerCommands(): Promise<number> {
 		console.log(JSON.parse(body));
 		return 0;
 	} catch (error) {
-		console.error(error instanceof Error ? error.message : error);
+		console.error(error);
 		return 1;
 	}
 }
