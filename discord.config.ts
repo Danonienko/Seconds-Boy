@@ -21,6 +21,10 @@ const discordConfig: DiscordConfig = {
 			id: "1582018452569333792",
 			publicKey: "9ef65650dd4b8e829719744a2b9ee1398d59af49a28e38a35056de84e3c9ac8d",
 		},
+		test: {
+			id: "0123456789012345679",
+			publicKey: "cb34102121c787e1f123b043edf3d6d1c9f0dfb12693f24bbc3e99177257f1a2",
+		},
 	},
 } as const;
 
