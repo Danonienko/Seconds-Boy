@@ -1,12 +1,16 @@
 import { ChannelType, SelectMenuDefaultValueType } from "discord-api-types/v10";
-import { makeActionRow, makeChannelSelect, makeContainer, makeTextDisplay } from "discord-hono";
+import { makeActionRow, makeChannelSelect, makeContainer, makeStringSelect, makeTextDisplay } from "discord-hono";
 
 import factory from "#app/init.ts";
 
 import { setRecommendationChannel } from "./database.ts";
 
 export interface ConfigPanelData {
-	readonly recommendationChannelId: string | undefined;
+	readonly recommendationChannel: {
+		readonly id: string;
+		readonly type: number;
+		readonly forumTag: string;
+	};
 }
 
 const recommendationChannelSelect = makeChannelSelect("recommendation-channel").channel_types([
@@ -14,7 +18,21 @@ const recommendationChannelSelect = makeChannelSelect("recommendation-channel").
 	ChannelType.GuildForum,
 ]);
 
+const forumTagStringSelect = makeStringSelect("recommendation-forum-tag", []);
+
+function renderRecommendationForumChannelConfig(configData: ConfigPanelData) {
+	return [
+		makeTextDisplay(["### Forum Tags", "What tags should be applied when recommendation is sent?"].join("\n")),
+		makeActionRow([forumTagStringSelect.clone().options([])]),
+	];
+}
+
 export function renderConfigPanel(configData: ConfigPanelData) {
+	const recommendationForumChannelConfig =
+		configData.recommendationChannel.type === ChannelType.GuildForum
+			? renderRecommendationForumChannelConfig(configData)
+			: [];
+
 	return makeContainer([
 		makeTextDisplay(
 			["# Seconds Boy Configuration", "### Recommendation Channel", "Where to post recommendations"].join("\n"),
@@ -23,11 +41,12 @@ export function renderConfigPanel(configData: ConfigPanelData) {
 			recommendationChannelSelect
 				.clone()
 				.default_values(
-					configData.recommendationChannelId
-						? [{ id: configData.recommendationChannelId, type: SelectMenuDefaultValueType.Channel }]
+					configData.recommendationChannel.id
+						? [{ id: configData.recommendationChannel.id, type: SelectMenuDefaultValueType.Channel }]
 						: [],
 				),
 		]),
+		...recommendationForumChannelConfig,
 	]);
 }
 
@@ -54,6 +73,10 @@ const configPanelComponents = [
 			.flags("EPHEMERAL", "IS_COMPONENTS_V2")
 			.update()
 			.res({ components: [renderConfigPanel({ recommendationChannelId })] });
+	}),
+
+	factory.component(forumTagStringSelect, async (c) => {
+		return c.flags("EPHEMERAL").res("Not implemented");
 	}),
 ] as const;
 
