@@ -1,4 +1,28 @@
 {
 	"js/ts.tsdk.path": "node_modules/typescript",
-	"js/ts.preferences.importModuleSpecifierEnding": "js"
+	"js/ts.preferences.importModuleSpecifierEnding": "js",
+	"cSpell.ignorePaths": [
+		"package-lock.json",
+		"node_modules",
+		"vscode-extension",
+		".git/{info,lfs,logs,refs,objects}/**",
+		".git/{index,*refs,*HEAD}",
+		".vscode",
+		".vscode-insiders",
+		".sqlfluff"
+	],
+	// SQLite3 Editor provides IntelliSense in files that start with "-- database:";
+	// sqlfluff does the formatting and linting.
+	"[query-editor]": {
+		"editor.defaultFormatter": "sqlfluff.vscode-sqlfluff"
+	},
+	"sqlfluff.format.languages": [
+		"sql",
+		"query-editor"
+	],
+	"sqlfluff.linter.languages": [
+		"sql",
+		"query-editor"
+	],
+	"sqlite3-editor.diagnostics.disableSyntaxCheck": true,
 }
