@@ -13,7 +13,7 @@ const discordConfig: DiscordConfig = {
 			id: "1582497574072361072",
 			publicKey: "d64e03b56d2fa080e37cb9fb4897b5307eb9cebf42109e8f58332b6173cdd45f",
 		},
-		staging: {
+		preview: {
 			id: "1587539239900553248",
 			publicKey: "67263ef60ace2741411519de000a38d8c048c070961374b453cbbaec5d42c6d2",
 		},

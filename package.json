@@ -9,11 +9,14 @@
 		"dev": "cf dev",
 		"build": "cf build",
 		"deploy": "cf deploy",
+		"preview": "cf previews deploy --secrets-file=.env.preview",
 		"check": "cf workers types && vp check --continue-on-error",
 		"format": "vp fmt",
 		"test": "vp test",
 		"typecheck": "cf workers types && vp check --no-fmt --no-lint",
-		"register-commands:dev": "node --env-file=.env.local scripts/registerCommands.ts --mode=development --guild=514399873710161921"
+		"register-commands:dev": "node --env-file=.env.local scripts/registerCommands.ts --mode=development --guild=514399873710161921",
+		"register-commands:preview": "node --env-file=.env.preview scripts/registerCommands.ts --mode=preview --guild=514399873710161921",
+		"register-commands:prod": "node --env-file=.env.production scripts/registerCommands.ts --mode=production"
 	},
 	"dependencies": {
 		"discord-hono": "^0.23.1"

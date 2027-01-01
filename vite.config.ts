@@ -42,10 +42,6 @@ export default defineConfig({
 		},
 	},
 	server: {
-		allowedHosts: [
-			"seconds-boy-development.danonienko.dev",
-			"seconds-boy-staging.danonienko.dev",
-			"seconds-boy.danonienko.dev",
-		],
+		allowedHosts: ["seconds-boy-development.danonienko.dev", ".seconds-boy.danonienko.dev"],
 	},
 });
