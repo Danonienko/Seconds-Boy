@@ -19,13 +19,15 @@
 		"register-commands:prod": "node --env-file=.env.production scripts/registerCommands.ts --mode=production"
 	},
 	"dependencies": {
-		"discord-hono": "^0.23.1"
+		"discord-hono": "^0.23.1",
+		"drizzle-orm": "^0.45.4"
 	},
 	"devDependencies": {
 		"@cloudflare/oxlint-config": "0.3.0",
 		"@cloudflare/vite-plugin": "^2.0.0",
 		"@cloudflare/vitest-plugin": "^1.8.3",
 		"@types/node": "^26.6.12",
+		"@vitest/coverage-istanbul": "5.1.2",
 		"cf": "^1.4.0",
 		"discord-api-types": "^0.38.65",
 		"typescript": "^7.0.2",
